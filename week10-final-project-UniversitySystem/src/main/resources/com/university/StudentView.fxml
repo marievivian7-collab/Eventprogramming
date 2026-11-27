@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Import JavaFX layouts and controls.
+     NOTE: the handbook imports only javafx.scene.layout.VBox, but this file also
+     uses HBox, so FXMLLoader fails with "HBox is not a valid type". Importing the
+     whole layout package fixes it. -->
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- The root container. fx:controller links this UI to our Java class -->
+<VBox spacing="15" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.university.StudentController">
+
+    <!-- Padding around the whole layout -->
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- A title label -->
+    <Label text="Student Management" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- A horizontal box for our input fields and button -->
+    <HBox spacing="10">
+        <!-- TextFields for user input. fx:id links them to Java variables -->
+        <TextField fx:id="regField" promptText="Reg Number" prefWidth="120"/>
+        <TextField fx:id="firstNameField" promptText="First Name" prefWidth="120"/>
+        <TextField fx:id="lastNameField" promptText="Last Name" prefWidth="120"/>
+        <!-- The button that fires the event. onAction links to a method in Java -->
+        <Button fx:id="saveButton" text="Save Student" defaultButton="true" onAction="#handleSaveStudent"/>
+        <Button text="Refresh" onAction="#handleRefresh"/>
+    </HBox>
+
+    <!-- A TableView to display the data. VBox.vgrow makes it expand -->
+    <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
+        <placeholder><Label text="No students loaded yet."/></placeholder>
+        <!-- Define the columns -->
+        <columns>
+            <TableColumn fx:id="colReg" text="Reg Number" prefWidth="120"/>
+            <TableColumn fx:id="colFirst" text="First Name" prefWidth="160"/>
+            <TableColumn fx:id="colLast" text="Last Name" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <!-- A status label to show feedback to the user -->
+    <Label fx:id="statusLabel" text="Ready" textFill="blue"/>
+</VBox>

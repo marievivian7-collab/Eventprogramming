@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<!-- BorderPane divides the window into Top, Left, Right, Center, Bottom -->
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.university.MainController">
+
+    <!-- LEFT: The Navigation Sidebar -->
+    <left>
+        <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #2c3e50; -fx-pref-width: 150px;">
+            <Label text="University" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <!-- Buttons that trigger view changes. onAction links to MainController -->
+            <Button text="Dashboard" onAction="#showDashboard" maxWidth="Infinity"
+                    style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
+            <Button text="Students" onAction="#showStudents" maxWidth="Infinity"
+                    style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
+        </VBox>
+    </left>
+
+    <!-- CENTER: The Content Area where views are loaded -->
+    <center>
+        <!-- StackPane holds the currently active view. fx:id links it to MainController -->
+        <StackPane fx:id="centerPane" style="-fx-padding: 20;"/>
+    </center>
+
+    <!-- BOTTOM: status bar updated by the scheduled heartbeat (LO3) -->
+    <bottom>
+        <Label fx:id="heartbeatLabel" text="Waiting for first heartbeat..."
+               style="-fx-padding: 5 10; -fx-background-color: #ecf0f1;" maxWidth="Infinity"/>
+    </bottom>
+</BorderPane>
